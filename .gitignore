@@ -4,3 +4,6 @@ __pycache__/
 ~$*
 # GitHub 100 MB sınırı: repoda obf_full.tsv.gz olarak tutulur
 data/raw/obf_full.tsv
+# GitHub 100 MB sınırını aşanlar
+models/distilbert/model.safetensors
+colab_sonuclar.zip

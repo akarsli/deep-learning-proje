@@ -59,7 +59,20 @@ def run_bert(rows):
     dev = device()
     tok = AutoTokenizer.from_pretrained(p)
     m = AutoModelForTokenClassification.from_pretrained(p).to(dev)
-    return predict(m, tok, rows, dev)[0]
+    # Kayan pencere: 256 alt-kelime sınırını aşan uzun listeler kesilmesin diye her ürün
+    # 100 kelimelik parçalara bölünür, tahminler birleştirilir (demo ile aynı çıkarım).
+    W = 100
+    chunks, owner = [], []
+    for i, r in enumerate(rows):
+        for s in range(0, len(r["tokens"]), W):
+            chunks.append({"tokens": r["tokens"][s:s + W], "labels": r["labels"][s:s + W]})
+            owner.append(i)
+    preds = predict(m, tok, chunks, dev)[0]
+    out = [[] for _ in rows]
+    for i, p_ in zip(owner, preds):
+        out[i] += p_
+    from train_bilstm import fix_bio
+    return [fix_bio(x) for x in out]
 
 
 def product_allergens(tokens, labels):
@@ -92,22 +105,35 @@ def product_level(rows, preds):
 
 def plot_history():
     FIG.mkdir(parents=True, exist_ok=True)
-    fig, axes = plt.subplots(1, 2, figsize=(11, 4))
-    for name, path, color in [("Bi-LSTM+Attn", OUTPUTS / "history_bilstm.json", "#2a6f97"),
-                              ("DistilBERT", OUTPUTS / "history_bert.json", "#c44536")]:
-        if not path.exists():
-            continue
-        h = json.load(open(path))
-        h = h["epochs"] if isinstance(h, dict) else h
-        ep = [x["epoch"] for x in h]
-        axes[0].plot(ep, [x["train_loss"] for x in h], "-o", color=color, label=f"{name} train")
-        axes[0].plot(ep, [x["val_loss"] for x in h], "--s", color=color, label=f"{name} val")
-        axes[1].plot(ep, [x["val_f1"] for x in h], "-o", color=color, label=name)
-    axes[0].set(title="Kayıp (Cross-Entropy)", xlabel="Epoch", ylabel="Loss")
-    axes[1].set(title="Doğrulama Entity-F1", xlabel="Epoch", ylabel="F1")
+    fig, axes = plt.subplots(1, 3, figsize=(16, 4))
+    h = json.load(open(OUTPUTS / "history_bilstm.json"))
+    ep = [x["epoch"] for x in h]
+    axes[0].plot(ep, [x["train_loss"] for x in h], "-o", color="#2a6f97", label="train")
+    axes[0].plot(ep, [x["val_loss"] for x in h], "--s", color="#c44536", label="val")
+    axes[0].set(title="Bi-LSTM+Attn — kayıp (cross-entropy)", xlabel="Epoch", ylabel="Loss", yscale="log")
+    axes[1].plot(ep, [x["val_f1"] for x in h], "-o", color="#2a6f97", label="Bi-LSTM+Attn")
+    axes[1].set(title="Doğrulama entity-F1", xlabel="Epoch", ylabel="F1")
+    p = OUTPUTS / "history_bert.json"
+    if p.exists():
+        b = json.load(open(p))
+        hist = b.get("history") or []
+        if hist:
+            axes[1].plot([x["epoch"] for x in hist], [x["val_f1"] for x in hist], "-o", color="#c44536",
+                         label="DistilBERT")
+        steps = b.get("steps", [])
+        # log her epoch başında sıfırlanan kümülatif ortalamadır → epoch sınırları işaretlenir
+        axes[2].plot([x["step"] for x in steps], [x["loss"] for x in steps], color="#c44536")
+        n_ep = b.get("args", {}).get("epochs") or b.get("epochs")
+        if isinstance(n_ep, int) and steps:
+            per = steps[-1]["step"] / n_ep
+            for k in range(1, n_ep):
+                axes[2].axvline(k * per, color="gray", ls=":", lw=1)
+        axes[2].set(title="DistilBERT — eğitim kaybı (epoch içi ortalama)", xlabel="Adım",
+                    ylabel="Loss", yscale="log")
     for a in axes:
         a.grid(alpha=.3)
-        a.legend()
+    axes[0].legend()
+    axes[1].legend()
     plt.tight_layout()
     plt.savefig(FIG / "training_curves.png", dpi=160)
     plt.close()
@@ -234,7 +260,7 @@ def main():
             if name not in ("Sözlük (baseline)", "CRF"):
                 plot_confusion([r["labels"] for r in rows], preds, f"{name} {split}")
             err_md.append(error_analysis(rows, preds, f"{name} — {split}"))
-    json.dump(results, open(OUTPUTS / "results.json", "w"), indent=1, ensure_ascii=False)
+    json.dump(results, open(OUTPUTS / "results.json", "w"), indent=1, ensure_ascii=False, default=float)
     (OUTPUTS / "error_analysis.md").write_text("\n".join(err_md))
     plot_comparison(results)
 

@@ -1,0 +1,458 @@
+{
+ "Sözlük (baseline)": {
+  "test": {
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "report": {
+    "ADDITIVE": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1-score": 1.0,
+     "support": 7840.0
+    },
+    "ALLERGEN": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1-score": 1.0,
+     "support": 10300.0
+    },
+    "COSMETIC": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1-score": 1.0,
+     "support": 5357.0
+    },
+    "RISKY_ADD": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1-score": 1.0,
+     "support": 4148.0
+    },
+    "micro avg": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1-score": 1.0,
+     "support": 27645.0
+    },
+    "macro avg": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1-score": 1.0,
+     "support": 27645.0
+    },
+    "weighted avg": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1-score": 1.0,
+     "support": 27645.0
+    }
+   },
+   "product_level_allergen": {
+    "n_products": 333,
+    "precision": 0.4139004149377593,
+    "recall": 0.888641425389755,
+    "f1": 0.564755838641189
+   },
+   "ms_per_product": 0.04871164049421038
+  },
+  "test_ocr": {
+   "precision": 0.9558625639185431,
+   "recall": 0.7708446373666125,
+   "f1": 0.8534411982618796,
+   "report": {
+    "ADDITIVE": {
+     "precision": 0.9705252758109666,
+     "recall": 0.7517857142857143,
+     "f1-score": 0.8472651477035866,
+     "support": 7840.0
+    },
+    "ALLERGEN": {
+     "precision": 0.9140214660881479,
+     "recall": 0.7771844660194175,
+     "f1-score": 0.8400671633959492,
+     "support": 10300.0
+    },
+    "COSMETIC": {
+     "precision": 0.9925822902178952,
+     "recall": 0.7993279820795222,
+     "f1-score": 0.8855340709337194,
+     "support": 5357.0
+    },
+    "RISKY_ADD": {
+     "precision": 0.9936487773896475,
+     "recall": 0.7543394406943105,
+     "f1-score": 0.8576127175551598,
+     "support": 4148.0
+    },
+    "micro avg": {
+     "precision": 0.9558625639185431,
+     "recall": 0.7708446373666125,
+     "f1-score": 0.8534411982618796,
+     "support": 27645.0
+    },
+    "macro avg": {
+     "precision": 0.9676944523766643,
+     "recall": 0.7706594007697412,
+     "f1-score": 0.8576197748971037,
+     "support": 27645.0
+    },
+    "weighted avg": {
+     "precision": 0.9572167741137789,
+     "recall": 0.7708446373666125,
+     "f1-score": 0.8535516046802363,
+     "support": 27645.0
+    }
+   },
+   "product_level_allergen": {
+    "n_products": 333,
+    "precision": 0.41834451901565994,
+    "recall": 0.8329621380846325,
+    "f1": 0.5569620253164557
+   },
+   "ms_per_product": 0.06187450318109421
+  }
+ },
+ "CRF": {
+  "test": {
+   "precision": 0.9778721260749109,
+   "recall": 0.9831072526677519,
+   "f1": 0.9804827013961542,
+   "report": {
+    "ADDITIVE": {
+     "precision": 0.9845373891001268,
+     "recall": 0.9908163265306122,
+     "f1-score": 0.9876668785759696,
+     "support": 7840.0
+    },
+    "ALLERGEN": {
+     "precision": 0.969235248447205,
+     "recall": 0.9696116504854368,
+     "f1-score": 0.9694234129295282,
+     "support": 10300.0
+    },
+    "COSMETIC": {
+     "precision": 0.9877868245743894,
+     "recall": 0.9964532387530334,
+     "f1-score": 0.9921011058451817,
+     "support": 5357.0
+    },
+    "RISKY_ADD": {
+     "precision": 0.9737783075089392,
+     "recall": 0.9848119575699132,
+     "f1-score": 0.9792640536977107,
+     "support": 4148.0
+    },
+    "micro avg": {
+     "precision": 0.9778721260749109,
+     "recall": 0.9831072526677519,
+     "f1-score": 0.9804827013961542,
+     "support": 27645.0
+    },
+    "macro avg": {
+     "precision": 0.9788344424076652,
+     "recall": 0.985423293334749,
+     "f1-score": 0.9821138627620976,
+     "support": 27645.0
+    },
+    "weighted avg": {
+     "precision": 0.9778514244291295,
+     "recall": 0.9831072526677519,
+     "f1-score": 0.9804681642235662,
+     "support": 27645.0
+    }
+   },
+   "product_level_allergen": {
+    "n_products": 333,
+    "precision": 0.4132917964693666,
+    "recall": 0.8864142538975501,
+    "f1": 0.5637393767705383
+   },
+   "ms_per_product": 0.20561502093360537
+  },
+  "test_ocr": {
+   "precision": 0.9658026818488277,
+   "recall": 0.9327183939229517,
+   "f1": 0.9489722687374639,
+   "report": {
+    "ADDITIVE": {
+     "precision": 0.9760676980034378,
+     "recall": 0.9415816326530613,
+     "f1-score": 0.9585145750827763,
+     "support": 7840.0
+    },
+    "ALLERGEN": {
+     "precision": 0.9486489181374015,
+     "recall": 0.9236893203883495,
+     "f1-score": 0.9360027546854247,
+     "support": 10300.0
+    },
+    "COSMETIC": {
+     "precision": 0.9862556450029453,
+     "recall": 0.937651670711219,
+     "f1-score": 0.9613397129186603,
+     "support": 5357.0
+    },
+    "RISKY_ADD": {
+     "precision": 0.9633690505855969,
+     "recall": 0.9320154291224687,
+     "f1-score": 0.9474329126332558,
+     "support": 4148.0
+    },
+    "micro avg": {
+     "precision": 0.9658026818488277,
+     "recall": 0.9327183939229517,
+     "f1-score": 0.9489722687374639,
+     "support": 27645.0
+    },
+    "macro avg": {
+     "precision": 0.9685853279323453,
+     "recall": 0.9337345132187747,
+     "f1-score": 0.9508224888300293,
+     "support": 27645.0
+    },
+    "weighted avg": {
+     "precision": 0.965920814659867,
+     "recall": 0.9327183939229517,
+     "f1-score": 0.9490117998052758,
+     "support": 27645.0
+    }
+   },
+   "product_level_allergen": {
+    "n_products": 333,
+    "precision": 0.4126984126984127,
+    "recall": 0.8685968819599109,
+    "f1": 0.5595408895265424
+   },
+   "ms_per_product": 0.2022245384397961
+  }
+ },
+ "Bi-LSTM+Attn": {
+  "test": {
+   "precision": 0.9858084862385321,
+   "recall": 0.9950443118104539,
+   "f1": 0.9904048677743974,
+   "report": {
+    "ADDITIVE": {
+     "precision": 0.9886162408297495,
+     "recall": 0.996938775510204,
+     "f1-score": 0.9927600660485202,
+     "support": 7840.0
+    },
+    "ALLERGEN": {
+     "precision": 0.9867427907876911,
+     "recall": 0.99,
+     "f1-score": 0.9883687118348358,
+     "support": 10300.0
+    },
+    "COSMETIC": {
+     "precision": 0.9798571690166636,
+     "recall": 0.9988799701325368,
+     "f1-score": 0.9892771307080792,
+     "support": 5357.0
+    },
+    "RISKY_ADD": {
+     "precision": 0.9859624078039496,
+     "recall": 0.9990356798457087,
+     "f1-score": 0.9924559932942163,
+     "support": 4148.0
+    },
+    "micro avg": {
+     "precision": 0.9858084862385321,
+     "recall": 0.9950443118104539,
+     "f1-score": 0.9904048677743974,
+     "support": 27645.0
+    },
+    "macro avg": {
+     "precision": 0.9852946521095135,
+     "recall": 0.9962136063721123,
+     "f1-score": 0.9907154754714129,
+     "support": 27645.0
+    },
+    "weighted avg": {
+     "precision": 0.9858227164120638,
+     "recall": 0.9950443118104539,
+     "f1-score": 0.9904033893690285,
+     "support": 27645.0
+    }
+   },
+   "product_level_allergen": {
+    "n_products": 333,
+    "precision": 0.4132917964693666,
+    "recall": 0.8864142538975501,
+    "f1": 0.5637393767705383
+   },
+   "ms_per_product": 0.767168090457008
+  },
+  "test_ocr": {
+   "precision": 0.9569327731092437,
+   "recall": 0.955652016639537,
+   "f1": 0.9562919660470924,
+   "report": {
+    "ADDITIVE": {
+     "precision": 0.9638136789426408,
+     "recall": 0.9580357142857143,
+     "f1-score": 0.9609160110023668,
+     "support": 7840.0
+    },
+    "ALLERGEN": {
+     "precision": 0.9539641943734015,
+     "recall": 0.9415533980582524,
+     "f1-score": 0.9477181667155282,
+     "support": 10300.0
+    },
+    "COSMETIC": {
+     "precision": 0.9505313301575669,
+     "recall": 0.9684524920664551,
+     "f1-score": 0.9594082293111419,
+     "support": 5357.0
+    },
+    "RISKY_ADD": {
+     "precision": 0.959675495108566,
+     "recall": 0.9696239151398264,
+     "f1-score": 0.9646240556421632,
+     "support": 4148.0
+    },
+    "micro avg": {
+     "precision": 0.9569327731092437,
+     "recall": 0.955652016639537,
+     "f1-score": 0.9562919660470924,
+     "support": 27645.0
+    },
+    "macro avg": {
+     "precision": 0.9569961746455438,
+     "recall": 0.9594163798875621,
+     "f1-score": 0.9581666156678001,
+     "support": 27645.0
+    },
+    "weighted avg": {
+     "precision": 0.9569492036288935,
+     "recall": 0.955652016639537,
+     "f1-score": 0.9562629448599015,
+     "support": 27645.0
+    }
+   },
+   "product_level_allergen": {
+    "n_products": 333,
+    "precision": 0.41145281018027574,
+    "recall": 0.8641425389755011,
+    "f1": 0.5574712643678161
+   },
+   "ms_per_product": 0.6693090143657866
+  }
+ },
+ "DistilBERT": {
+  "test": {
+   "precision": 0.9825573065902579,
+   "recall": 0.9923313438234762,
+   "f1": 0.9874201385764421,
+   "report": {
+    "ADDITIVE": {
+     "precision": 0.983183714755342,
+     "recall": 0.9918367346938776,
+     "f1-score": 0.9874912692869389,
+     "support": 7840.0
+    },
+    "ALLERGEN": {
+     "precision": 0.984535086023584,
+     "recall": 0.9889320388349515,
+     "f1-score": 0.986728664148019,
+     "support": 10300.0
+    },
+    "COSMETIC": {
+     "precision": 0.9791055718475073,
+     "recall": 0.9971999253313422,
+     "f1-score": 0.988069915842042,
+     "support": 5357.0
+    },
+    "RISKY_ADD": {
+     "precision": 0.9809931100023759,
+     "recall": 0.9954194792671167,
+     "f1-score": 0.9881536436520283,
+     "support": 4148.0
+    },
+    "micro avg": {
+     "precision": 0.9825573065902579,
+     "recall": 0.9923313438234762,
+     "f1-score": 0.9874201385764421,
+     "support": 27645.0
+    },
+    "macro avg": {
+     "precision": 0.9819543706572023,
+     "recall": 0.993347044531822,
+     "f1-score": 0.987610873232257,
+     "support": 27645.0
+    },
+    "weighted avg": {
+     "precision": 0.9825682647278621,
+     "recall": 0.9923313438234762,
+     "f1-score": 0.9874186523772338,
+     "support": 27645.0
+    }
+   },
+   "product_level_allergen": {
+    "n_products": 333,
+    "precision": 0.4139004149377593,
+    "recall": 0.888641425389755,
+    "f1": 0.564755838641189
+   },
+   "ms_per_product": 12.003556206112815
+  },
+  "test_ocr": {
+   "precision": 0.9660463948944104,
+   "recall": 0.9746427925483813,
+   "f1": 0.9703255545952175,
+   "report": {
+    "ADDITIVE": {
+     "precision": 0.9688173406008366,
+     "recall": 0.9748724489795918,
+     "f1-score": 0.9718354631572255,
+     "support": 7840.0
+    },
+    "ALLERGEN": {
+     "precision": 0.9602591374975826,
+     "recall": 0.9641747572815534,
+     "f1-score": 0.962212963860091,
+     "support": 10300.0
+    },
+    "COSMETIC": {
+     "precision": 0.971591957203468,
+     "recall": 0.983199551988053,
+     "f1-score": 0.9773612915197625,
+     "support": 5357.0
+    },
+    "RISKY_ADD": {
+     "precision": 0.9679169615475348,
+     "recall": 0.9891513982642237,
+     "f1-score": 0.9784189817574818,
+     "support": 4148.0
+    },
+    "micro avg": {
+     "precision": 0.9660463948944104,
+     "recall": 0.9746427925483813,
+     "f1-score": 0.9703255545952175,
+     "support": 27645.0
+    },
+    "macro avg": {
+     "precision": 0.9671463492123555,
+     "recall": 0.9778495391283555,
+     "f1-score": 0.9724571750736402,
+     "support": 27645.0
+    },
+    "weighted avg": {
+     "precision": 0.9660312800786331,
+     "recall": 0.9746427925483813,
+     "f1-score": 0.9703089142308912,
+     "support": 27645.0
+    }
+   },
+   "product_level_allergen": {
+    "n_products": 333,
+    "precision": 0.4110878661087866,
+    "recall": 0.8752783964365256,
+    "f1": 0.5594306049822063
+   },
+   "ms_per_product": 14.544589065370106
+  }
+ }
+}

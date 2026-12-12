@@ -126,7 +126,7 @@ def main():
             model.save_pretrained(out_dir)
             tok.save_pretrained(out_dir)
     OUTPUTS.mkdir(exist_ok=True)
-    json.dump({"epochs": hist, "steps": steps_log, "params": n_params, **vars(args)},
+    json.dump({"history": hist, "steps": steps_log, "params": n_params, "args": vars(args)},
               open(OUTPUTS / "history_bert.json", "w"), indent=1)
 
 

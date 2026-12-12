@@ -1,0 +1,10 @@
+Sözlük (baseline)    test      P=1.0000 R=1.0000 F1=1.0000 prodAllergenF1=0.5648 (0.0 ms/ürün)
+Sözlük (baseline)    test_ocr  P=0.9559 R=0.7708 F1=0.8534 prodAllergenF1=0.5570 (0.1 ms/ürün)
+CRF                  test      P=0.9779 R=0.9831 F1=0.9805 prodAllergenF1=0.5637 (0.2 ms/ürün)
+CRF                  test_ocr  P=0.9658 R=0.9327 F1=0.9490 prodAllergenF1=0.5595 (0.2 ms/ürün)
+Bi-LSTM+Attn         test      P=0.9858 R=0.9950 F1=0.9904 prodAllergenF1=0.5637 (0.8 ms/ürün)
+Bi-LSTM+Attn         test_ocr  P=0.9569 R=0.9557 F1=0.9563 prodAllergenF1=0.5575 (0.7 ms/ürün)
+Loading weights:   0%|          | 0/102 [00:00<?, ?it/s]Loading weights: 100%|██████████| 102/102 [00:00<00:00, 22506.13it/s]
+DistilBERT           test      P=0.9826 R=0.9923 F1=0.9874 prodAllergenF1=0.5648 (12.0 ms/ürün)
+Loading weights:   0%|          | 0/102 [00:00<?, ?it/s]Loading weights: 100%|██████████| 102/102 [00:00<00:00, 25507.93it/s]
+DistilBERT           test_ocr  P=0.9660 R=0.9746 F1=0.9703 prodAllergenF1=0.5594 (14.5 ms/ürün)

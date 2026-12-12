@@ -32,6 +32,7 @@ python src/train_bilstm.py             # Bi-LSTM + Attention (~25 dk, Apple M4 /
 python src/train_bert.py               # DistilBERT ince ayarı
 python src/evaluate.py                 # metrikler, grafikler, hata analizi → outputs/
 python app/app.py                      # canlı demo → http://127.0.0.1:7860
+npm install pptxgenjs && node docs/build_slides.js   # sunumu sonuçlardan yeniden üret
 ```
 
 Tüm rastgelelik `seed=42` ile sabitlenmiştir.
@@ -57,6 +58,19 @@ docs/                rapor ve sunum
 * **Open Beauty Facts** (ODbL) — kozmetik ürün içerikleri
 * OFF taksonomileri: `ingredients.json` (alerjen ilişkileri), `additives.json` (EFSA değerlendirmeleri)
 
-> Ham veri dosyaları büyük olduğu için repoya eklenmemiştir; `scripts/download_data.sh` ile indirilir.
+> Kozmetik ham verisi GitHub'ın 100 MB sınırı nedeniyle `obf_full.tsv.gz` olarak tutulur.
+> **DistilBERT ağırlıkları (265 MB) repoda yoktur**: `notebooks/colab_egitim.ipynb` ile Colab T4'te ~15 dk'da
+> yeniden eğitilir veya ekipten `models/distilbert/` klasörü alınır.
+
+## Sonuçlar (varlık düzeyinde F1)
+
+| Model | Temiz test | OCR-gürültülü test |
+|---|---|---|
+| Sözlük (baseline) | 1,000* | 0,853 |
+| CRF | 0,980 | 0,949 |
+| Bi-LSTM + Attention | **0,990** | 0,956 |
+| DistilBERT | 0,987 | **0,970** |
+
+\* Etiketleri sözlük ürettiği için tanım gereği 1,0. Ayrıntılar: [`docs/rapor.md`](docs/rapor.md).
 
 *Bu sistem eğitim amaçlıdır, tıbbi tavsiye yerine geçmez.*
