@@ -80,10 +80,9 @@ function sectionTag(s, txt) {
   const cell = { color: HEX.lt1, fontSize: 13 };
   s.addTable([
     [{ text: "Ad Soyad", options: hdr }, { text: "Öğrenci No", options: hdr }, { text: "Görev dağılımı", options: hdr }],
-    [{ text: "[Ad Soyad 1]", options: cell }, { text: "[No]", options: cell }, { text: "Veri toplama, zayıf etiketleme, Bi-LSTM", options: cell }],
-    [{ text: "[Ad Soyad 2]", options: cell }, { text: "[No]", options: cell }, { text: "DistilBERT ince ayarı, değerlendirme", options: cell }],
-    [{ text: "[Ad Soyad 3]", options: cell }, { text: "[No]", options: cell }, { text: "Gradio demo, OCR, sunum ve rapor", options: cell }],
-  ], { x: 0.6, y: 2.65, w: 8.8, colW: [2.6, 1.6, 4.6], rowH: 0.36, border: { type: "solid", color: "3E6B58", pt: 0.75 }, objectName: "team_table" });
+    [{ text: "Abdulkadir Karslı", options: cell }, { text: "23120205070", options: cell }, { text: "Veri toplama ve ön işleme, zayıf etiketleme, Bi-LSTM + Attention ve CRF eğitimi, Gradio demo + OCR", options: cell }],
+    [{ text: "Zeynep Özge Temel", options: cell }, { text: "23120205072", options: cell }, { text: "Literatür taraması, DistilBERT ince ayarı, değerlendirme ve hata analizi, teknik rapor ve sunum", options: cell }],
+  ], { x: 0.6, y: 2.65, w: 8.8, colW: [2.3, 1.5, 5.0], rowH: [0.36, 0.6, 0.6], border: { type: "solid", color: "3E6B58", pt: 0.75 }, objectName: "team_table" });
   // sınıf renk anahtarı (motif)
   const keys = [["Alerjen", HEX.accent3], ["Riskli katkı", HEX.accent2], ["Katkı maddesi", HEX.accent4], ["Kozmetik hassasiyet", HEX.accent5]];
   keys.forEach(([t, c], i) => {
