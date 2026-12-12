@@ -1,10 +1,6 @@
 .venv/
 __pycache__/
-data/raw/
-data/processed/*.jsonl
-models/distilbert/*.safetensors
-logs/
 .DS_Store
-*.zip
 ~$*
-*.docx
+# GitHub 100 MB sınırı: repoda obf_full.tsv.gz olarak tutulur
+data/raw/obf_full.tsv

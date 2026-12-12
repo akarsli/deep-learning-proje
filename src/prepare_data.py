@@ -63,7 +63,10 @@ def load_food():
 
 
 def load_cosmetics():
-    df = pd.read_csv(RAW / "obf_full.tsv", sep="\t", dtype=str, quoting=csv.QUOTE_NONE,
+    path = RAW / "obf_full.tsv"
+    if not path.exists():  # repoda GitHub boyut sınırı nedeniyle .gz olarak tutulur
+        path = RAW / "obf_full.tsv.gz"
+    df = pd.read_csv(path, sep="\t", dtype=str, quoting=csv.QUOTE_NONE,
                      on_bad_lines="skip", usecols=["code", "ingredients_text"]).fillna("")
     df["text"] = df["ingredients_text"].map(clean)
     df = df[df["text"].map(is_english_like)]
