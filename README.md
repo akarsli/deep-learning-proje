@@ -1,0 +1,62 @@
+# Gıda ve Kozmetik İçerik Listelerinden Risk / Alerjen Analizi
+
+Derin Öğrenme dersi dönem projesi. Ambalajdaki içerik listesini (metin veya **fotoğraf → OCR**)
+alıp her kelimeyi **Alerjen**, **Riskli katkı maddesi**, **Katkı maddesi** veya **Kozmetik hassasiyet/tahriş yapıcı**
+olarak etiketleyen bir **dizi etiketleme (NER)** sistemi. Sonuçlar özetlenir, kullanıcının kendi alerjilerine
+göre kişisel uyarı verilir.
+
+| Model | Tip | Not |
+|---|---|---|
+| Sözlük (longest-match) | Kural tabanlı baseline | Zayıf etiketleri üreten fonksiyon |
+| Linear-chain CRF | Klasik ML baseline | El yapımı öznitelikler |
+| **Bi-LSTM + Self-Attention** | Derin öğrenme | Kelime + karakter-CNN gömmesi, 2 katman BiLSTM, 4 başlı dikkat |
+| **DistilBERT (fine-tune)** | Transformer | `distilbert-base-uncased`, token sınıflandırma |
+
+Sonuçlar, grafikler ve hata analizi: [`outputs/`](outputs/) · Teknik rapor: [`docs/rapor.md`](docs/rapor.md) ·
+Sunum: [`docs/sunum.pptx`](docs/sunum.pptx)
+
+## Kurulum
+
+```bash
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+## Tekrar üretim (uçtan uca)
+
+```bash
+bash scripts/download_data.sh          # Open Food Facts + Open Beauty Facts + taksonomiler
+python src/prepare_data.py             # temizleme, zayıf etiketleme, 80/10/10 ayrım, OCR-gürültülü test
+python src/train_crf.py                # klasik ML baseline
+python src/train_bilstm.py             # Bi-LSTM + Attention (~25 dk, Apple M4 / MPS)
+python src/train_bert.py               # DistilBERT ince ayarı
+python src/evaluate.py                 # metrikler, grafikler, hata analizi → outputs/
+python app/app.py                      # canlı demo → http://127.0.0.1:7860
+```
+
+Tüm rastgelelik `seed=42` ile sabitlenmiştir.
+
+## Klasör yapısı
+
+```
+src/lexicon.py       risk sözlüğü (OFF taksonomisi + AB mevzuatı + literatür) ve sözlük etiketleyici
+src/noise.py         OCR hata simülasyonu (veri artırma + gürültülü test kümesi)
+src/prepare_data.py  veri hazırlama
+src/models.py        Bi-LSTM + Attention mimarisi
+src/train_*.py       eğitim betikleri
+src/predictor.py     çıkarım + bulanık eşleme + özet/risk skoru
+src/evaluate.py      değerlendirme
+app/app.py           Gradio arayüzü (metin + fotoğraf/OCR)
+outputs/             results.json, figures/, error_analysis.md
+docs/                rapor ve sunum
+```
+
+## Veri
+
+* **Open Food Facts** (ODbL) — ABD/İngiltere/Kanada/Avustralya ürünleri, İngilizce içerik listeleri
+* **Open Beauty Facts** (ODbL) — kozmetik ürün içerikleri
+* OFF taksonomileri: `ingredients.json` (alerjen ilişkileri), `additives.json` (EFSA değerlendirmeleri)
+
+> Ham veri dosyaları büyük olduğu için repoya eklenmemiştir; `scripts/download_data.sh` ile indirilir.
+
+*Bu sistem eğitim amaçlıdır, tıbbi tavsiye yerine geçmez.*

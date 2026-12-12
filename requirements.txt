@@ -1,0 +1,13 @@
+torch>=2.5
+transformers>=4.45
+accelerate
+seqeval
+scikit-learn
+sklearn-crfsuite
+pandas
+numpy
+matplotlib
+seaborn
+gradio>=5
+easyocr
+python-pptx
