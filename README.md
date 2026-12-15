@@ -1,6 +1,7 @@
 # Gıda ve Kozmetik İçerik Listelerinden Risk / Alerjen Analizi
 
-> 📄 **Teknik rapor:** [`docs/rapor.md`](docs/rapor.md) · 📊 **Sunum (10 slayt):** [`docs/sunum.pptx`](docs/sunum.pptx)
+> 📄 **Teknik rapor:** [PDF](docs/rapor.pdf) · [Markdown](docs/rapor.md)  
+> 📊 **Sunum (10 slayt):** [PDF](docs/sunum.pdf) · [PowerPoint](docs/sunum.pptx)
 
 Derin Öğrenme dersi dönem projesi. Ambalajdaki içerik listesini (metin veya **fotoğraf → OCR**)
 alıp her kelimeyi **Alerjen**, **Riskli katkı maddesi**, **Katkı maddesi** veya **Kozmetik hassasiyet/tahriş yapıcı**
