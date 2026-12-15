@@ -1,5 +1,7 @@
 # Gıda ve Kozmetik İçerik Listelerinden Risk / Alerjen Analizi
 
+> 📄 **Teknik rapor:** [`docs/rapor.md`](docs/rapor.md) · 📊 **Sunum (10 slayt):** [`docs/sunum.pptx`](docs/sunum.pptx)
+
 Derin Öğrenme dersi dönem projesi. Ambalajdaki içerik listesini (metin veya **fotoğraf → OCR**)
 alıp her kelimeyi **Alerjen**, **Riskli katkı maddesi**, **Katkı maddesi** veya **Kozmetik hassasiyet/tahriş yapıcı**
 olarak etiketleyen bir **dizi etiketleme (NER)** sistemi. Sonuçlar özetlenir, kullanıcının kendi alerjilerine
