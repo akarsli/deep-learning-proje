@@ -311,20 +311,21 @@ function sectionTag(s, txt) {
 {
   const s = newSlide(SECTIONS[4]);
   s.addText("Canlı demo: Gradio arayüzü", { placeholder: "title" });
-  s.addImage({ path: img("docs/img/demo_screenshot.jpg"), x: 0.5, y: 1.1, w: 5.2, h: 3.9, objectName: "demo_img", altText: "Gradio demo ekran görüntüsü: OCR hatalı içerik listesinde vurgulanan alerjenler ve riskli katkılar" });
+  s.addImage({ path: img("docs/img/demo_screenshot.jpg"), x: 0.5, y: 1.1, w: 5.2, h: 3.9, objectName: "demo_img", altText: "Gradio demo ekran görüntüsü: Doritos ambalaj fotoğrafı OCR ile okunmuş; risk kartı Orta, süt için kişisel uyarı ve bulunan alerjenler" });
   s.addText([
     { text: "Girdi", options: { bold: true, color: C.text2, fontSize: 15, breakLine: true } },
     { text: "Metin yapıştır veya ambalaj fotoğrafı yükle (EasyOCR)", options: { bullet: true, breakLine: true } },
+    { text: "8 hazır ürün fotoğrafı: tek tıkla OCR", options: { bullet: true, breakLine: true } },
     { text: "Model seç: DistilBERT / Bi-LSTM / Sözlük", options: { bullet: true, breakLine: true } },
     { text: "Kendi alerjilerini işaretle", options: { bullet: true, breakLine: true } },
     { text: "Çıktı", options: { bold: true, color: C.text2, fontSize: 15, breakLine: true, paraSpaceBefore: 8 } },
-    { text: "Renkli vurgulu içerik + 14 alerjen grubu özeti", options: { bullet: true, breakLine: true } },
-    { text: "Risk skoru (0–100) ve kişisel uyarı", options: { bullet: true, breakLine: true } },
-    { text: "Bulgu tablosu: E-kodu, EFSA gerekçesi, model güveni", options: { bullet: true, breakLine: true } },
+    { text: "Renkli risk kartı (0–100) ve kişisel uyarı", options: { bullet: true, breakLine: true } },
+    { text: "14 alerjen grubu özeti + renkli vurgulu içerik", options: { bullet: true, breakLine: true } },
+    { text: "Bulgu tablosu: E-kodu, EFSA gerekçesi, kozmetik açıklaması, model güveni", options: { bullet: true, breakLine: true } },
     { text: "Bi-LSTM dikkat haritası (açıklanabilirlik)", options: { bullet: true } },
   ], { x: 5.95, y: 1.1, w: 3.55, h: 3.9, fontSize: 13, color: C.text1, margin: 0, valign: "top", paraSpaceAfter: 3, isTextBox: true, objectName: "demo_features" });
   sectionTag(s, "5 · Demo");
-  s.addNotes("Canlı demoya geçin: python app/app.py, tarayıcıda 127.0.0.1:7860. Önce son örneği (OCR hatalı) DistilBERT ile, sonra Sözlük ile çalıştırın ve farkı gösterin. Ardından 'Coconut milk' örneğiyle bağlamın etkisini gösterin. Mümkünse bir ambalaj fotoğrafı yükleyin.");
+  s.addNotes("Canlı demoya geçin: python app/app.py, tarayıcıda 127.0.0.1:7860. Önce hazır fotoğraflardan Doritos'a tıklayın, süt kutusunu işaretleyip Analiz et deyin: OCR metni bozuk okusa da (ButgeRMLK, Gheese) model süt alerjenini buluyor ve kişisel uyarı veriyor. Sonra Ranch fotoğrafıyla yumurta uyarısını, el kremiyle kozmetik parfüm alerjenlerini gösterin. Son olarak OCR hatalı örnek metni DistilBERT ve Sözlük ile çalıştırıp farkı, 'Coconut milk' örneğiyle bağlamın etkisini gösterin. Bi-LSTM seçilince alttaki dikkat haritası açılabilir.");
 }
 
 // =================== 10. DEMO KARŞILAŞTIRMA + SONUÇ ===================
